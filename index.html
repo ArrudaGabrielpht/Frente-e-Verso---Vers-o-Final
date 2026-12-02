@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frente & Verso | Clube de Leitura</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Frente & Verso</h1>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#votacoes">Votações</a>
+            <a href="cadastro.html">Entrar / Cadastrar</a>
+            <a href="#cadastro" id="link-cadastro" hidden>Cadastrar livro</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="inicio">
+            <div>
+                <p class="destaque">CLUBE DE LEITURA SENAI</p>
+                <h2>Uma boa história sempre merece ser compartilhada.</h2>
+                <p>
+                    Descubra novos livros, compartilhe suas leituras
+                    e faça parte de uma comunidade de leitores.
+                </p>
+                <a href="#catalogo" class="botao">Explorar livros</a>
+            </div>
+        </section>
+
+        <section id="area-usuario" class="usuario-logado" hidden>
+            <p id="mensagem-usuario"></p>
+            <button type="button" id="botao-sair">Sair da conta</button>
+        </section>
+
+        <section id="catalogo" class="catalogo">
+            <h2>Nosso catálogo</h2>
+            <p>Confira os livros disponíveis no clube.</p>
+
+            <div class="informacoes">
+                <span id="total-livros">0 livros cadastrados</span>
+            </div>
+
+            <div id="lista-livros" class="lista-livros">
+                <!-- Os livros serão carregados pelo JavaScript -->
+            </div>
+        </section>
+
+        <section id="votacoes" class="votacoes">
+            <h2>Escolha nossa próxima leitura</h2>
+            <p>Participe das votações e ajude a decidir qual será o próximo livro do clube.</p>
+
+            <div id="area-criar-votacao" hidden>
+                <h3>Criar nova votação</h3>
+
+                <form id="form-votacao">
+                    <label for="titulo-votacao">Título da votação</label>
+                    <input
+                        type="text"
+                        id="titulo-votacao"
+                        placeholder="Ex: Qual será nossa próxima leitura?"
+                        required
+                    >
+
+                    <p>Selecione pelo menos dois livros:</p>
+
+                    <div id="opcoes-livros-votacao">
+                        <!-- Os livros serão carregados pelo JavaScript -->
+                    </div>
+
+                    <button type="submit">Criar votação</button>
+                </form>
+            </div>
+
+            <div id="lista-votacoes">
+                <!-- As votações serão carregadas pelo JavaScript -->
+            </div>
+        </section>
+
+        <section id="cadastro" class="cadastro" hidden>
+            <h2>Cadastrar livro</h2>
+            <p>Adicione um novo livro ao nosso catálogo.</p>
+
+            <form id="form-livro">
+                <input type="hidden" id="livro-id">
+
+                <label for="titulo">Título do livro</label>
+                <input type="text" id="titulo" required>
+
+                <label for="autor">Autor</label>
+                <input type="text" id="autor" required>
+
+                <label for="capa">Link da capa</label>
+                <input type="url" id="capa">
+
+                <label for="sinopse">Sinopse</label>
+                <textarea id="sinopse" rows="5" required></textarea>
+
+                <button type="submit" id="botao-salvar">
+                    Cadastrar livro
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Frente & Verso — Clube de Leitura do SENAI</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

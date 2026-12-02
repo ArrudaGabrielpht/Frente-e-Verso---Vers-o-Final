@@ -1,0 +1,570 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EEDDCB;
+    color: #231C29;
+    line-height: 1.6;
+}
+
+/* Cabeçalho */
+
+header {
+    background: #573895;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #F3A909;
+}
+
+/* Início */
+
+.inicio {
+    min-height: 430px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    background: #573895;
+    color: white;
+}
+
+.inicio div {
+    max-width: 650px;
+}
+
+.destaque {
+    color: #F3A909;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.inicio h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.inicio p {
+    margin-bottom: 20px;
+}
+
+.botao {
+    display: inline-block;
+    background: #2BB59E;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.botao:hover {
+    background: #239681;
+}
+
+/* Área do usuário */
+
+#area-usuario {
+    padding: 18px 8%;
+    background: #F3A909;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#area-usuario[hidden],
+.cadastro[hidden],
+#area-criar-votacao[hidden] {
+    display: none;
+}
+
+#botao-sair {
+    background: #573895;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Catálogo */
+
+.catalogo {
+    padding: 65px 8%;
+}
+
+.catalogo h2,
+.cadastro h2,
+.votacoes h2 {
+    color: #573895;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.informacoes {
+    margin: 20px 0;
+    color: #573895;
+    font-weight: bold;
+}
+
+.lista-livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.livro {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding-bottom: 20px;
+    transition: 0.2s;
+}
+
+.livro:hover {
+    transform: translateY(-4px);
+}
+
+.livro img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: #ddd;
+}
+
+.livro h3 {
+    color: #573895;
+    padding: 15px 15px 5px;
+    font-size: 20px;
+}
+
+.livro p {
+    padding: 0 15px;
+    margin-bottom: 10px;
+}
+
+.livro button {
+    margin: 5px 5px 0 15px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #2BB59E;
+    color: white;
+    font-weight: bold;
+}
+
+.livro button:hover {
+    opacity: 0.85;
+}
+
+/* Cadastro de livros */
+
+.cadastro {
+    padding: 55px 8%;
+    background: #F7EBDD;
+}
+
+#form-livro {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#form-livro input,
+#form-livro textarea {
+    padding: 12px;
+    border: 1px solid #D5C9BE;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+#form-livro button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #2BB59E;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Página de acesso */
+
+.acesso {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 60px 8%;
+}
+
+.acesso-texto {
+    max-width: 450px;
+}
+
+.acesso-texto h2 {
+    color: #573895;
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.acesso-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.abas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.aba {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #EEDDCB;
+    color: #573895;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.aba.ativa {
+    background: #573895;
+    color: white;
+}
+
+.acesso-card h2 {
+    color: #573895;
+    margin-bottom: 8px;
+}
+
+.acesso-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.acesso-card label {
+    font-weight: bold;
+}
+
+.acesso-card input {
+    padding: 12px;
+    border: 1px solid #D5C9BE;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 15px;
+}
+
+.botao-acesso {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2BB59E;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.botao-acesso:hover {
+    background: #239681;
+}
+
+#mensagem-conta {
+    margin-top: 15px;
+    color: #573895;
+    font-weight: bold;
+}
+
+/* Avaliações */
+
+.avaliacoes {
+    margin: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #EEDDCB;
+}
+
+.avaliacoes h4 {
+    color: #573895;
+    margin-bottom: 8px;
+}
+
+.avaliacoes p {
+    font-size: 14px;
+}
+
+.form-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    margin: 15px;
+    background: #F7EBDD;
+    border-radius: 8px;
+}
+
+.form-avaliacao input,
+.form-avaliacao select,
+.form-avaliacao textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D5C9BE;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+.form-avaliacao button {
+    margin: 0;
+    background: #573895;
+}
+
+.avaliacao {
+    padding: 12px;
+    margin-top: 8px;
+    background: #F7EBDD;
+    border-radius: 7px;
+}
+
+.avaliacao strong {
+    color: #573895;
+}
+
+.estrelas {
+    color: #F3A909;
+    font-weight: bold;
+}
+
+/* Votações */
+
+.votacoes {
+    background: #F7EBDD;
+    padding: 60px 8%;
+}
+
+.votacoes h2 {
+    max-width: 600px;
+}
+
+.votacoes > p {
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+#area-criar-votacao {
+    max-width: 600px;
+    margin: 35px 0;
+    padding: 25px;
+    background: #EEDDCB;
+    border-radius: 12px;
+}
+
+#area-criar-votacao h3 {
+    color: #573895;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#form-votacao label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#titulo-votacao {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 20px;
+    border: 1px solid #D5C9BE;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#opcoes-livros-votacao {
+    margin: 15px 0 25px;
+}
+
+#opcoes-livros-votacao label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#opcoes-livros-votacao input {
+    accent-color: #573895;
+    width: 17px;
+    height: 17px;
+}
+
+#form-votacao button,
+.card-votacao button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #2BB59E;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#form-votacao button:hover,
+.card-votacao button:hover {
+    background: #239681;
+}
+
+#lista-votacoes {
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+.card-votacao {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.card-votacao h3 {
+    color: #573895;
+    margin-bottom: 15px;
+}
+
+.opcao-votacao {
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #F7EBDD;
+    border-radius: 8px;
+}
+
+.card-votacao button {
+    margin-top: 8px;
+}
+
+/* Rodapé */
+
+footer {
+    background: #573895;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Responsividade */
+
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .inicio {
+        padding: 60px 8%;
+    }
+
+    .inicio h2 {
+        font-size: 32px;
+    }
+
+    .acesso {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .acesso-texto h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .inicio h2 {
+        font-size: 28px;
+    }
+
+    .catalogo,
+    .cadastro,
+    .votacoes {
+        padding: 40px 5%;
+    }
+
+    .lista-livros {
+        grid-template-columns: 1fr;
+    }
+
+    .acesso-card {
+        padding: 20px;
+    }
+
+    #area-criar-votacao {
+        padding: 18px;
+    }
+}
